@@ -1,0 +1,218 @@
+rules_version = '2';
+// Tapline access rules. Guarantee: nothing is readable or writable without an enabled users/{uid} document
+// (except an invited person creating their own), and event and audit records are append-only for everyone.
+// Copyright (c) Brass & Ember.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function active() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && me().get('disabled', false) != true;
+    }
+    function hasRole(roles) { return active() && me().role in roles; }
+    function isOwner() { return hasRole(['owner']); }
+    function validRole(r) { return r in ['owner', 'operator', 'expert']; }
+
+    match /users/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid || isOwner();
+      allow list: if isOwner();
+      // First sign-in: the invite, matched on a verified email, fixes the role.
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['email', 'role', 'createdAt'])
+        && request.resource.data.email == myEmail()
+        && exists(/databases/$(database)/documents/invites/$(myEmail()))
+        && request.resource.data.role == get(/databases/$(database)/documents/invites/$(myEmail())).data.role
+        // An invite is spent once: the same batch must stamp it with this uid, and a stamped invite can't mint another profile.
+        && get(/databases/$(database)/documents/invites/$(myEmail())).data.get('uid', null) == null
+        && getAfter(/databases/$(database)/documents/invites/$(myEmail())).data.get('uid', null) == request.auth.uid;
+      // Never your own document, so the owner can't demote or lock out the last owner.
+      allow update: if isOwner()
+        && request.auth.uid != uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'disabled'])
+        && validRole(request.resource.data.role);
+    }
+
+    match /invites/{email} {
+      allow get: if signedIn() && myEmail() == email || isOwner();
+      allow list: if isOwner();
+      // A spent invite (stamped with a uid) keeps its stamp when the owner rewrites it; only deleting it clears it.
+      allow create, update: if isOwner()
+        && email == email.lower()
+        && validRole(request.resource.data.role)
+        && (resource == null || resource.data.get('uid', null) == null
+            || request.resource.data.get('uid', null) == resource.data.uid);
+      // The invited person spends their own invite, in the batch that creates their profile.
+      allow update: if signedIn() && myEmail() == email
+        && resource.data.get('uid', null) == null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid));
+      allow delete: if isOwner();
+    }
+
+    // Owners and operators bring in and edit sites (the Gaia import). Only the owner deletes a tree, tank or outline; an
+    // operator may also delete a line (the app marks it removed instead, so a re-import keeps it gone). An operator's write
+    // must carry its own id, so a record can't be written under another name.
+    function placed(d) {
+      return d.lat is number && d.lon is number && d.lat >= -90 && d.lat <= 90 && d.lon >= -180 && d.lon <= 180;
+    }
+    function goodTree(d) {
+      return d.kind in ['tree', 'reference', 'task'] && d.tapPlan in ['yes', 'maybe', 'no']
+        && d.name is string && d.name.size() <= 200 && placed(d)
+        && (!('notes' in d) || d.notes is string && d.notes.size() <= 4000)
+        && (!('dbhIn' in d) || d.dbhIn is number && d.dbhIn > 0 && d.dbhIn <= 120);
+    }
+    function goodTank(d) { return d.name is string && d.name.size() <= 200 && placed(d); }
+    function goodLine(d) { return d.name is string && d.name.size() <= 200 && d.route is list && d.route.size() <= 50000; }
+    // The sugarbush outline: one closed ring of points, brought in with the Gaia import.
+    function goodArea(d) {
+      return d.name is string && d.name.size() <= 200 && d.ring is list && d.ring.size() >= 3 && d.ring.size() <= 5000;
+    }
+    function staffSite(id) { return hasRole(['operator']) && request.resource.data.id == id; }
+    match /trees/{id} {
+      allow read: if active();
+      allow create: if isOwner() || staffSite(id) && goodTree(request.resource.data);
+      allow update: if isOwner() || staffSite(id) && goodTree(request.resource.data);
+      allow delete: if isOwner();
+    }
+    match /lines/{id} {
+      allow read: if active();
+      allow create, update: if isOwner() || staffSite(id) && goodLine(request.resource.data);
+      allow delete: if isOwner() || hasRole(['operator']);
+    }
+    match /areas/{id} {
+      allow read: if active();
+      allow create, update: if isOwner() || staffSite(id) && goodArea(request.resource.data);
+      allow delete: if isOwner();
+    }
+    match /tanks/{id} {
+      allow read: if active();
+      allow create, update: if isOwner() || staffSite(id) && goodTank(request.resource.data);
+      allow delete: if isOwner();
+    }
+
+    // What every log entry must carry: its own id, the writer, their real role and the server's clock.
+    function stamped(id, data) {
+      return data.id == id
+        && data.by == request.auth.uid
+        && data.role == me().role
+        && data.serverAt == request.time
+        && data.at is number
+        && data.season is string && data.season.matches('^[0-9]{4}-[0-9]{2}$')
+        && (!('note' in data) || data.note is string && data.note.size() <= 2000)
+        && (!('photoIds' in data) || data.photoIds is list && data.photoIds.size() <= 10);
+    }
+
+    // Brix, the sugar reading of sap: more than 0, at most 15, one decimal.
+    function validBrix(b) {
+      return b is number && b > 0 && b <= 15 && math.abs(b * 10 - math.round(b * 10)) < 0.000001;
+    }
+
+    match /treeEvents/{id} {
+      allow read: if active();
+      allow create: if active()
+        && stamped(id, request.resource.data)
+        && request.resource.data.keys().hasOnly(['id', 'treeId', 'season', 'kind', 'at', 'serverAt', 'by', 'role', 'note', 'photoIds', 'brix', 'sapGal', 'holes', 'heightIn', 'system'])
+        && (!('brix' in request.resource.data) || request.resource.data.kind == 'measure' && validBrix(request.resource.data.brix))
+        && (!request.resource.data.keys().hasAny(['sapGal', 'holes', 'heightIn', 'system']) || request.resource.data.kind == 'measure')
+        && (!('sapGal' in request.resource.data) || request.resource.data.sapGal is number && request.resource.data.sapGal > 0 && request.resource.data.sapGal <= 100)
+        && (!('holes' in request.resource.data) || request.resource.data.holes is int && request.resource.data.holes >= 1 && request.resource.data.holes <= 6)
+        && (!('heightIn' in request.resource.data) || request.resource.data.heightIn is number && request.resource.data.heightIn > 0 && request.resource.data.heightIn <= 120)
+        && (!('system' in request.resource.data) || request.resource.data.system in ['gravity', 'vacuum'])
+        && request.resource.data.treeId is string
+        && request.resource.data.kind in (me().role == 'expert'
+          ? ['check', 'note', 'problem', 'measure']
+          : ['tap', 'check', 'pause', 'resume', 'remove', 'note', 'problem', 'measure']);
+    }
+
+    // Gallons: more than 0, at most 2000, no finer than hundredths.
+    function validGallons(g) {
+      return g is number && g > 0 && g <= 2000 && math.abs(g * 100 - math.round(g * 100)) < 0.000001;
+    }
+
+    match /tankEvents/{id} {
+      allow read: if active();
+      allow create: if hasRole(['owner', 'operator'])
+        && stamped(id, request.resource.data)
+        && request.resource.data.keys().hasOnly(['id', 'tankId', 'lineId', 'season', 'kind', 'at', 'serverAt', 'by', 'role',
+          'gallons', 'syrup', 'brix', 'flow', 'forecastMatch', 'note', 'photoIds'])
+        && (!('brix' in request.resource.data) || request.resource.data.kind == 'collect' && validBrix(request.resource.data.brix))
+        && request.resource.data.tankId is string
+        && request.resource.data.kind in ['collect', 'check', 'problem', 'flow', 'boil', 'bottle']
+        && (request.resource.data.kind in ['collect', 'boil', 'bottle']
+          ? 'gallons' in request.resource.data && validGallons(request.resource.data.gallons)
+          : !('gallons' in request.resource.data))
+        && (request.resource.data.kind == 'boil'
+          ? 'syrup' in request.resource.data && validGallons(request.resource.data.syrup)
+            && request.resource.data.syrup < request.resource.data.gallons
+          : !('syrup' in request.resource.data))
+        && (request.resource.data.kind == 'flow'
+          ? 'flow' in request.resource.data && request.resource.data.flow is int
+            && request.resource.data.flow >= 0 && request.resource.data.flow <= 10
+          : !('flow' in request.resource.data))
+        && (!('forecastMatch' in request.resource.data) || request.resource.data.forecastMatch in ['spot', 'off']);
+    }
+
+    // A photo is a shrunk JPEG kept as text (no Cloud Storage on the free plan). Added once, never changed or removed.
+    match /photos/{id} {
+      allow read: if active();
+      allow create: if active()
+        && request.resource.data.keys().hasOnly(['id', 'at', 'serverAt', 'by', 'role', 'data'])
+        && request.resource.data.id == id
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.role == me().role
+        && request.resource.data.serverAt == request.time
+        && request.resource.data.at is number
+        && request.resource.data.data is string
+        && request.resource.data.data.size() <= 960000
+        && request.resource.data.data.matches('data:image/jpeg;base64,[A-Za-z0-9+/]*={0,2}');
+    }
+
+    // The Coming soon list on Latest updates: everyone active reads it, only the owner adds, edits or deletes.
+    match /comingSoon/{id} {
+      allow read: if active();
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['id', 'title', 'about', 'at'])
+        && request.resource.data.id == id
+        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 80
+        && request.resource.data.about is string && request.resource.data.about.size() <= 400
+        && request.resource.data.at is number;
+      allow delete: if isOwner();
+    }
+    // Names for the patches of woods (House, Barn): everyone active reads them, only the owner changes them.
+    match /properties/{id} {
+      allow read: if active();
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['id', 'name', 'at'])
+        && request.resource.data.id == id
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+        && request.resource.data.at is number;
+      allow delete: if isOwner();
+    }
+    match /reports/{id} {
+      allow read, write: if isOwner();
+    }
+    match /weather/{date} {
+      allow read: if active();
+      allow write: if hasRole(['owner', 'operator']);
+    }
+
+    // Append-only. The owner records admin actions; an operator records a Gaia import or a research export; anyone active may record their own sign-in.
+    match /auditLog/{id} {
+      allow read: if isOwner();
+      allow create: if active()
+        && request.resource.data.keys().hasOnly(['id', 'at', 'serverAt', 'by', 'role', 'action', 'target'])
+        && request.resource.data.id == id
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.role == me().role
+        && request.resource.data.serverAt == request.time
+        && (me().role == 'owner' || request.resource.data.action in ['sign-in'] || me().role == 'operator' && request.resource.data.action in ['import', 'export-research']);
+    }
+  }
+}

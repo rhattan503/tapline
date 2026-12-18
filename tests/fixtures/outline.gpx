@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" creator="GaiaGPS" version="1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <time>2026-09-17T00:32:23Z</time>
+  </metadata>
+  <trk>
+    <name>Sample Sugarbush</name>
+    <trkseg>
+      <trkpt lat="44.097520" lon="-121.504238">
+        <time>2026-09-17T00:45:24Z</time>
+      </trkpt>
+      <trkpt lat="44.102764" lon="-121.503137">
+        <time>2026-09-17T00:45:24Z</time>
+      </trkpt>
+      <trkpt lat="44.102674" lon="-121.495838">
+        <time>2026-09-17T00:45:24Z</time>
+      </trkpt>
+      <trkpt lat="44.096720" lon="-121.496531">
+        <time>2026-09-17T00:45:24Z</time>
+      </trkpt>
+      <trkpt lat="44.097520" lon="-121.504238">
+        <time>2026-09-17T00:45:24Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

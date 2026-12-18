@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<script src="/copy-guard.js"></script>
+<title>Accessibility - Tapline</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbf6ef;--fg:#2a211e;--link:#8a4a10}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1613;--fg:#f3e9d7;--link:#f0a060}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:40rem;margin:0 auto;padding:1.5rem 1rem}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+img{display:block;margin:1rem 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Accessibility statement</h1>
+<p>Tapline aims to meet WCAG 2.2 level AA. This is a self-assessment, last updated 2026-12-18. It is not an outside audit, and Tapline does not claim conformance yet.</p>
+<h2>What was checked</h2>
+<ul>
+<li>Two passes through the code against WCAG 2.2 AA: names and labels, headings, contrast, focus order and focus visibility, keyboard use, error messages, tables, status messages and reflow rules in the styles.</li>
+<li>Unit tests that pin each fix, so a later change cannot quietly undo it.</li>
+<li>An automated axe-core run exists in the project, but it is switched off and has not been run on the current screens.</li>
+</ul>
+<h2>Not yet checked</h2>
+<ul>
+<li>VoiceOver on iPhone, and any other screen reader. The owner pages' folding sections are the first to check.</li>
+<li>200% and 400% zoom, and wider text spacing, on a real screen.</li>
+<li>The map by keyboard, in Safari and in Chrome.</li>
+<li>Touch use on real devices.</li>
+<li>Features added after both passes: slope shading, Measure, Walk a line and the downhill check, Add a point, zip photo import, the Imperial and Metric choice, and the research report and files. Their labels, focus and keyboard use have not been reviewed.</li>
+</ul>
+<h2>Known issues</h2>
+<ul>
+<li>On the map, a tree's tapped state is shown by dot color alone. The tree list gives it in words.</li>
+<li>The page header sits inside the main landmark, so landmark navigation is less tidy than it should be.</li>
+<li>The map is marked as an application region, which some screen readers handle poorly.</li>
+</ul>
+<h2>Tell us about a problem</h2>
+<p>Email <a href="mailto:tapline@brassandember.com">tapline@brassandember.com</a>.</p>
+<p><a href="/">Back to Tapline</a></p>
+<p>Designed &amp; Developed by <a href="mailto:support@brassandember.com"><strong>Robert Hattan</strong></a></p>
+</main>
+</body>
+</html>

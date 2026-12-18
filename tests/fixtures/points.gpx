@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" creator="GaiaGPS" version="1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Sample Sugarbush points</name>
+    <desc></desc>
+    <time>2026-09-17T00:45:12Z</time>
+  </metadata>
+  <wpt lat="44.100913" lon="-121.502252">
+    <ele>910.0</ele>
+    <time>2026-08-10T15:12:00Z</time>
+    <name>Baby Bigleafs 7 stems 3”</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.101643" lon="-121.499138">
+    <ele>919.0</ele>
+    <time>2026-08-10T15:58:00Z</time>
+    <name>#3 Bigleaf</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.101652" lon="-121.500495">
+    <ele>910.0</ele>
+    <time>2026-08-10T16:50:00Z</time>
+    <name>Alder buckthorn</name>
+    <sym>triangle-24</sym>
+  </wpt>
+  <wpt lat="44.098802" lon="-121.501551">
+    <ele>906.0</ele>
+    <time>2026-08-10T17:50:00Z</time>
+    <name>Bigleaf 17”</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.099054" lon="-121.497762">
+    <ele>886.0</ele>
+    <time>2026-08-10T18:50:00Z</time>
+    <name>Remove blackberries </name>
+    <sym>square-24</sym>
+  </wpt>
+  <wpt lat="44.101717" lon="-121.498634">
+    <ele>900.0</ele>
+    <time>2026-08-10T19:37:00Z</time>
+    <name>Proposed collection point</name>
+    <sym>market</sym>
+  </wpt>
+  <wpt lat="44.100300" lon="-121.501125">
+    <ele>898.0</ele>
+    <time>2026-08-10T20:42:00Z</time>
+    <name>Bigleaf 45” by water concrete garbage </name>
+    <desc>End of property</desc>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.099133" lon="-121.501217">
+    <ele>894.0</ele>
+    <time>2026-08-10T21:25:00Z</time>
+    <name>Sweet Cherry </name>
+    <sym>circle-24</sym>
+  </wpt>
+  <wpt lat="44.100276" lon="-121.497351">
+    <ele>885.0</ele>
+    <time>2026-08-10T22:15:00Z</time>
+    <name>2 stem Bigleaf 40” and 18”</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.101367" lon="-121.502294">
+    <ele>910.0</ele>
+    <time>2026-08-10T23:50:00Z</time>
+    <name>Blackberry removal</name>
+    <sym>square-24</sym>
+  </wpt>
+  <wpt lat="44.101109" lon="-121.503213">
+    <ele>894.0</ele>
+    <time>2026-08-11T01:12:00Z</time>
+    <name>Sweet cherry 7”</name>
+    <sym>circle-24</sym>
+  </wpt>
+  <wpt lat="44.098956" lon="-121.501746">
+    <ele>913.0</ele>
+    <time>2026-08-11T02:29:00Z</time>
+    <name>Big Bigleaf! </name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.098033" lon="-121.498765">
+    <ele>907.0</ele>
+    <time>2026-08-11T02:39:00Z</time>
+    <name>4 stem Bigleaf 20”, 19”, 10”, 13”</name>
+    <desc>Fifth stem is dead. It’s the center stem.</desc>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.099389" lon="-121.502624">
+    <ele>921.0</ele>
+    <time>2026-08-11T02:49:00Z</time>
+    <name>Bigleaf 2 x 24”</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.100221" lon="-121.501414">
+    <ele>926.0</ele>
+    <time>2026-08-11T03:20:00Z</time>
+    <name>Bigleaf 30” plus</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.100506" lon="-121.500765">
+    <ele>900.0</ele>
+    <time>2026-08-11T04:50:00Z</time>
+    <name>Bigleaf 30”</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.100320" lon="-121.499447">
+    <ele>918.0</ele>
+    <time>2026-08-11T06:16:00Z</time>
+    <name>Alder buckthorn </name>
+    <sym>triangle-24</sym>
+  </wpt>
+  <wpt lat="44.099297" lon="-121.501038">
+    <ele>895.0</ele>
+    <time>2026-08-11T06:57:00Z</time>
+    <name>Bigleaf massive 60” plus</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.101503" lon="-121.502217">
+    <ele>902.0</ele>
+    <time>2026-08-11T07:24:00Z</time>
+    <name>#2 </name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.102172" lon="-121.500660">
+    <ele>894.0</ele>
+    <time>2026-08-11T08:16:00Z</time>
+    <name>3 trees 2 Bigleaf and small rocky mt </name>
+    <desc>14” 17” and Rocky Mountain is 13 inch ￼</desc>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.099266" lon="-121.498871">
+    <ele>918.0</ele>
+    <time>2026-08-11T08:31:00Z</time>
+    <name>4 Stem Bigleaf 20” x3</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.099308" lon="-121.498136">
+    <ele>885.0</ele>
+    <time>2026-08-11T09:22:00Z</time>
+    <name>Bigleaf poor condition big</name>
+    <desc>Had a lot of vines on it before
+</desc>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.102057" lon="-121.501227">
+    <ele>895.0</ele>
+    <time>2026-08-11T10:32:00Z</time>
+    <name>Holly removal</name>
+    <sym>mud</sym>
+  </wpt>
+  <wpt lat="44.101197" lon="-121.501774">
+    <ele>910.0</ele>
+    <time>2026-08-11T10:55:00Z</time>
+    <name>Bigleaf 22”</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.101982" lon="-121.501686">
+    <ele>910.0</ele>
+    <time>2026-08-11T11:22:00Z</time>
+    <name>Vine maple grove</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.101897" lon="-121.498783">
+    <ele>894.0</ele>
+    <time>2026-08-11T11:39:00Z</time>
+    <name>Norway, 20” </name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.098350" lon="-121.502280">
+    <ele>929.0</ele>
+    <time>2026-08-11T13:11:00Z</time>
+    <name>#4 BL</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.099813" lon="-121.502007">
+    <ele>885.0</ele>
+    <time>2026-08-11T13:32:00Z</time>
+    <name>Remove Holly</name>
+    <sym>reef</sym>
+  </wpt>
+  <wpt lat="44.099327" lon="-121.497798">
+    <ele>898.0</ele>
+    <time>2026-08-11T14:58:00Z</time>
+    <name>Snowberries</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.101240" lon="-121.498690">
+    <ele>914.0</ele>
+    <time>2026-08-11T16:15:00Z</time>
+    <name>2 stem Bigleaf 30” plus x2</name>
+    <desc>Live log on the ground that’s growing new sprouts ￼</desc>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.101689" lon="-121.497514">
+    <ele>921.0</ele>
+    <time>2026-08-11T16:27:00Z</time>
+    <name>Vine maple 4”</name>
+    <sym>scrub</sym>
+  </wpt>
+  <wpt lat="44.102023" lon="-121.502909">
+    <ele>915.0</ele>
+    <time>2026-08-11T17:40:00Z</time>
+    <name>Bigleaf 24”</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.100064" lon="-121.500992">
+    <ele>925.0</ele>
+    <time>2026-08-11T18:13:00Z</time>
+    <name>Bigleaf 44”</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.098688" lon="-121.497016">
+    <ele>871.0</ele>
+    <time>2026-08-11T19:00:00Z</time>
+    <name>#5 Bigleaf </name>
+    <desc>DBH 4.5’
+</desc>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.102309" lon="-121.499491">
+    <ele>924.0</ele>
+    <time>2026-08-11T19:56:00Z</time>
+    <name>Cherry 39”</name>
+    <sym>circle-24</sym>
+  </wpt>
+  <wpt lat="44.101051" lon="-121.502774">
+    <ele>897.0</ele>
+    <time>2026-08-11T21:21:00Z</time>
+    <name>Bigleaf 4 trees 10” +</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.099623" lon="-121.502991">
+    <ele>913.0</ele>
+    <time>2026-08-11T22:46:00Z</time>
+    <name>Bigleaf 26”</name>
+    <desc>Needs Holly removed </desc>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.099558" lon="-121.502469">
+    <ele>899.0</ele>
+    <time>2026-08-12T00:21:00Z</time>
+    <name>Bigleaf 30”</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.098862" lon="-121.501760">
+    <ele>915.0</ele>
+    <time>2026-08-12T01:45:00Z</time>
+    <name>Norway #1</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.099490" lon="-121.502733">
+    <ele>919.0</ele>
+    <time>2026-08-12T03:01:00Z</time>
+    <name>2 Bigleaf 40 and 20”</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.100244" lon="-121.499068">
+    <ele>905.0</ele>
+    <time>2026-08-12T04:15:00Z</time>
+    <name>Red alder</name>
+    <sym>turkey</sym>
+  </wpt>
+  <wpt lat="44.100575" lon="-121.500373">
+    <ele>912.0</ele>
+    <time>2026-08-12T05:34:00Z</time>
+    <name>Vine maple 6”</name>
+    <sym>star-24</sym>
+  </wpt>
+  <wpt lat="44.099878" lon="-121.497964">
+    <ele>886.0</ele>
+    <time>2026-08-12T07:09:00Z</time>
+    <name>Bigleaf 19”</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.101411" lon="-121.499847">
+    <ele>900.0</ele>
+    <time>2026-08-12T07:52:00Z</time>
+    <name>Bigleaf 20”</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <wpt lat="44.098424" lon="-121.500651">
+    <ele>902.0</ele>
+    <time>2026-08-12T08:35:00Z</time>
+    <name>Remove blackberries </name>
+    <sym>square-24</sym>
+  </wpt>
+  <wpt lat="44.100678" lon="-121.497797">
+    <ele>915.0</ele>
+    <time>2026-08-12T09:13:00Z</time>
+    <name>Bigleaf big</name>
+    <sym>red-pin-down.png</sym>
+  </wpt>
+  <trk>
+    <name>Sample Sugarbush</name>
+    <trkseg>
+      <trkpt lat="44.099804" lon="-121.504873">
+        <ele>-387.0</ele>
+        <time>1970-01-01T00:00:00Z</time>
+      </trkpt>
+      <trkpt lat="44.103971" lon="-121.497985">
+        <ele>-387.0</ele>
+        <time>1970-01-01T00:00:00Z</time>
+      </trkpt>
+      <trkpt lat="44.100394" lon="-121.493850">
+        <ele>-387.0</ele>
+        <time>1970-01-01T00:00:00Z</time>
+      </trkpt>
+      <trkpt lat="44.096481" lon="-121.500672">
+        <ele>-387.0</ele>
+        <time>1970-01-01T00:00:00Z</time>
+      </trkpt>
+      <trkpt lat="44.099804" lon="-121.504873">
+        <ele>-387.0</ele>
+        <time>1970-01-01T00:00:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

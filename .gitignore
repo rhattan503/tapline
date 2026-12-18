@@ -1,0 +1,20 @@
+node_modules
+dist/
+.firebase/
+*.log
+.env
+.env.*
+.DS_Store
+coverage/
+playwright-report/
+test-results/
+
+# Keel local state (receipts, session snapshots) and nightly-probe credentials
+.keel/state/
+.env.keel
+dist-e2e/
+
+# Air landing watcher: request, status and log live in the repo folder so the cloud session can reach them
+.land-request
+.land-status
+land-auto.log
